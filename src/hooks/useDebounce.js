@@ -1,0 +1,1 @@
+import {ref,watch} from 'vue';export function useDebounce(source,delay=300){const value=ref(source.value);watch(source,v=>{const id=setTimeout(()=>value.value=v,delay);return()=>clearTimeout(id)});return value}

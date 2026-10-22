@@ -1,0 +1,1 @@
+import {defineStore} from 'pinia';import {ref} from 'vue';export const useFilterStore=defineStore('filters',()=>{const categories=ref([]),sort=ref('popularity');function toggleCategory(c){categories.value=categories.value.includes(c)?categories.value.filter(x=>x!==c):[...categories.value,c]}return{categories,sort,toggleCategory}})

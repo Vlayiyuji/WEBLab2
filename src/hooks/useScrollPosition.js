@@ -1,0 +1,1 @@
+import {ref,onMounted,onUnmounted} from 'vue';export function useScrollPosition(){const y=ref(0),update=()=>y.value=window.scrollY||0;onMounted(()=>{update();window.addEventListener('scroll',update,{passive:true})});onUnmounted(()=>window.removeEventListener('scroll',update));return y}
