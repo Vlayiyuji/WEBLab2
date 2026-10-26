@@ -8,7 +8,6 @@
 <div>
 <h4>Навигация</h4>
 <RouterLink to="/catalog">Каталог</RouterLink>
-<RouterLink to="/wishlist">Избранное</RouterLink>
 <RouterLink to="/about">О нас</RouterLink>
 </div>
 <div>

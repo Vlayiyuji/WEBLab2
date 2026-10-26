@@ -36,7 +36,6 @@ else router.push('/catalog')}
 <button class="primary-button" @click="saved?wishlist.removeFromWishlist(product.id):wishlist.addToWishlist(product)">
 <Trash2 v-if="saved" :size="18"/>
 <Heart v-else :size="18"/>{{saved?'Удалить из избранного':'В избранное'}}</button>
-<p class="detail-note">Учебный проект: товары демонстрационные, реальные платежи не выполняются.</p>
 </div>
 </div>
 </section>

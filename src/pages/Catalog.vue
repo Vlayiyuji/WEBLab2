@@ -5,7 +5,7 @@ import {CATEGORIES,mockProducts} from '../data/mockProducts';
 import ProductCard from '../components/ProductCard.vue';
 import {useFilterStore} from '../stores/filterStore';
 import {useSearchStore} from '../stores/searchStore';
-const route=useRoute(),router=useRouter(),filters=useFilterStore(),search=useSearchStore(),limit=ref(8),gridMode=ref('grid'),query=computed(()=>String(route.query.q ?? search.query ?? '').trim().toLowerCase());
+const route=useRoute(),router=useRouter(),filters=useFilterStore(),search=useSearchStore(),limit=ref(8),gridColumns=ref(4),query=computed(()=>String(route.query.q ?? search.query ?? '').trim().toLowerCase());
 watch(()=>route.query.category,v=>{filters.categories=v?[String(v)]:[]},{immediate:true});
 watch(()=>route.query.q,v=>{search.setQuery(v ? String(v) : '');
 limit.value=8},{immediate:true});
@@ -40,7 +40,6 @@ function resetSearch() {
 <template>
 <section class="page-container catalog-page">
 <div class="page-title">
-<p class="eyebrow">Найди свой лут</p>
 <h1>Каталог товаров</h1>
 <p>Блоки, инструменты и редкие предметы из Minecraft.</p>
 </div>
@@ -58,12 +57,23 @@ function resetSearch() {
 </select>
 </label>
 <span>{{filtered.length}} товаров</span>
-<button class="grid-toggle hidden lg:inline-flex" type="button" @click="gridMode = gridMode === 'grid' ? 'list' : 'grid'">{{gridMode === 'grid' ? '▦ Сетка' : '☷ Список'}}</button>
+<button
+  class="grid-toggle hidden lg:inline-flex"
+  type="button"
+  @click="gridColumns = gridColumns === 4 ? 5 : 4"
+  :aria-label="`Количество столбцов: ${gridColumns}`"
+>
+  ▦ столбцов {{ gridColumns }}
+</button>
 </div>
 </div>
 <p v-if="query" class="search-result">Результаты поиска: «{{route.query.q}}» <button @click="resetSearch">Сбросить</button>
 </p>
-<div v-if="visible.length" class="product-grid" :class="{ 'product-grid--list': gridMode === 'list' }">
+<div
+  v-if="visible.length"
+  class="product-grid"
+  :style="{ '--grid-columns': gridColumns }"
+>
 <ProductCard v-for="(p,i) in visible" :key="p.id" :product="p" :index="i"/>
 </div>
 <div v-else class="empty-state">
