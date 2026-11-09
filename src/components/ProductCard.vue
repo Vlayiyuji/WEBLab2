@@ -39,8 +39,9 @@ onUnmounted(() => {
 
 <template>
   <article
-    class="product-card animate-fadeIn"
-    :style="{ animationDelay: Math.min(index, 10) * 35 + 'ms' }"
+   class="product-card animate-fadeIn"
+   :data-product-id="product.id"
+   :style="{ animationDelay: Math.min(index, 10) * 35 + 'ms' }"
   >
     <div class="card-image-link">
       <Swiper
@@ -69,8 +70,9 @@ onUnmounted(() => {
       <p class="category">{{ product.category }}</p>
 
       <RouterLink
-        :to="'/product/' + product.id"
-        class="card-title"
+       :to="'/product/' + product.id"
+       class="card-title"
+       @click="sessionStorage.setItem('mineshop:lastProductId', product.id)"
       >
         {{ product.title }}
       </RouterLink>
